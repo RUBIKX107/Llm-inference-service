@@ -10,3 +10,16 @@ if __name__ == "__main__":
 
     print(generate_with_cache(prompt, fake_model))
     print(generate_with_cache(prompt, fake_model))  # should be instant
+
+
+# 🔴 First call (expected: slow, cache miss)
+    start = time.time()
+    print(generate_with_cache(prompt, fake_model))
+    print("Time:", time.time() - start)
+
+    print("\n------------------\n")
+
+    # 🟢 Second call (expected: fast, cache hit)
+    start = time.time()
+    print(generate_with_cache(prompt, fake_model))
+    print("Time:", time.time() - start)
